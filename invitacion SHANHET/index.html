@@ -687,18 +687,18 @@
               <option value="Profesor">Profesor</option>
               <option value="Director">Director</option>
               <option value="Pareja de promoción">Pareja de promoción</option>
-              <option value="Pariente de alumna">Pariente de alumna</option>
+              <option value="Pariente o conocido de alumna">Pariente o conocido de alumna</option>
             </select>
           </div>
 
-          <!-- Cuadro condicional al elegir Pareja de promoción o Pariente de alumna -->
+          <!-- Cuadro condicional al elegir Pareja de promoción o Pariente o conocido de alumna -->
           <div class="cuadro-alumna" id="cuadroAlumna">
             <label for="nombreAlumna" id="etiquetaAlumna">¿De qué alumna eres?</label>
             <input
               type="text"
               id="nombreAlumna"
               name="nombreAlumna"
-              placeholder="Escribe el nombre completo de la alumna"
+              placeholder="Escribe el nombre de la alumna de la que eres pariente o conocido"
             />
           </div>
 
@@ -849,10 +849,10 @@
         etiquetaAlumna.textContent = "¿De qué alumna eres pareja de promoción?";
         inputAlumna.placeholder = "Escribe el nombre de la alumna";
         inputAlumna.required = true;
-      } else if (valor === "Pariente de alumna") {
+      } else if (valor === "Pariente o conocido de alumna") {
         cuadroAlumna.classList.add("activo");
-        etiquetaAlumna.textContent = "¿De qué alumna eres pariente o quién es la estudiante que te invitó?";
-        inputAlumna.placeholder = "Escribe el nombre de la alumna";
+        etiquetaAlumna.textContent = "¿De qué alumna eres pariente o conocido?";
+        inputAlumna.placeholder = "Escribe el nombre de la alumna de la que eres pariente o conocido";
         inputAlumna.required = true;
       } else {
         cuadroAlumna.classList.remove("activo");
@@ -875,7 +875,7 @@
         return;
       }
 
-      if ((relacion === "Pareja de promoción" || relacion === "Pariente de alumna") && !alumna) {
+      if ((relacion === "Pareja de promoción" || relacion === "Pariente o conocido de alumna") && !alumna) {
         estadoEnvio.className = "estado-envio error";
         estadoEnvio.textContent = "Por favor indica el nombre de la alumna.";
         inputAlumna.focus();
